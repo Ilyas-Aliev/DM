@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<style id="mobile-iphone-fixes">
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: #1e1e1e; }
+  body { max-width: 100%; min-width: 0; min-height: 100vh; overflow-x: hidden !important; padding-left: max(12px, env(safe-area-inset-left)) !important; padding-right: max(12px, env(safe-area-inset-right)) !important; padding-bottom: max(16px, env(safe-area-inset-bottom)) !important; -webkit-font-smoothing: antialiased; }
+  textarea, button, input, select { font-size: 16px !important; }
+  textarea { display: block; max-width: 100%; line-height: 1.35; resize: vertical; -webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; }
+  button { min-height: 48px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-appearance: none; appearance: none; }
+  #output { max-width: 100%; overflow-x: auto !important; overflow-y: visible; -webkit-overflow-scrolling: touch; overflow-wrap: anywhere; word-break: normal; padding-bottom: max(50px, env(safe-area-inset-bottom)) !important; }
+  #output > * { max-width: 100%; }
+  #output table, table { display: block; width: max-content; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #output svg, svg:not(#MJX-SVG-global-cache) { max-width: 100% !important; height: auto !important; }
+  mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  mjx-container[jax="SVG"][display="true"] { text-align: left !important; }
+  mjx-container[jax="SVG"] > svg { max-width: none !important; }
+  @media (max-width: 430px) { body { padding-top: 12px !important; } h1, h2 { font-size: 20px !important; line-height: 1.2; } h3 { font-size: 17px !important; } #output { font-size: 14px !important; } td { padding: 4px 7px !important; } }
+</style>
+                <style>.lw { font-size: 60px; font-family: Arial, Helvetica, sans-serif; }</style>
+            <style type="text/css">.CtxtMenu_InfoClose {  top:.2em; right:.2em;}
+.CtxtMenu_InfoContent {  overflow:auto; text-align:left; font-size:80%;  padding:.4em .6em; border:1px inset; margin:1em 0px;  max-height:20em; max-width:30em; background-color:#EEEEEE;  white-space:normal;}
+.CtxtMenu_Info.CtxtMenu_MousePost {outline:none;}
+.CtxtMenu_Info {  position:fixed; left:50%; width:auto; text-align:center;  border:3px outset; padding:1em 2em; background-color:#DDDDDD;  color:black;  cursor:default; font-family:message-box; font-size:120%;  font-style:normal; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 15px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius:15px;               /* Safari and Chrome */  -moz-border-radius:15px;                  /* Firefox */  -khtml-border-radius:15px;                /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */  filter:progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color="gray", Positive="true"); /* IE */}
+</style><style type="text/css">.CtxtMenu_MenuClose {  position:absolute;  cursor:pointer;  display:inline-block;  border:2px solid #AAA;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  font-family: "Courier New", Courier;  font-size:24px;  color:#F0F0F0}
+.CtxtMenu_MenuClose span {  display:block; background-color:#AAA; border:1.5px solid;  border-radius:18px;  -webkit-border-radius: 18px;             /* Safari and Chrome */  -moz-border-radius: 18px;                /* Firefox */  -khtml-border-radius: 18px;              /* Konqueror */  line-height:0;  padding:8px 0 6px     /* may need to be browser-specific */}
+.CtxtMenu_MenuClose:hover {  color:white!important;  border:2px solid #CCC!important}
+.CtxtMenu_MenuClose:hover span {  background-color:#CCC!important}
+.CtxtMenu_MenuClose:hover:focus {  outline:none}
+</style><style type="text/css">.CtxtMenu_Menu {  position:absolute;  background-color:white;  color:black;  width:auto; padding:5px 0px;  border:1px solid #CCCCCC; margin:0; cursor:default;  font: menu; text-align:left; text-indent:0; text-transform:none;  line-height:normal; letter-spacing:normal; word-spacing:normal;  word-wrap:normal; white-space:nowrap; float:none; z-index:201;  border-radius: 5px;                     /* Opera 10.5 and IE9 */  -webkit-border-radius: 5px;             /* Safari and Chrome */  -moz-border-radius: 5px;                /* Firefox */  -khtml-border-radius: 5px;              /* Konqueror */  box-shadow:0px 10px 20px #808080;         /* Opera 10.5 and IE9 */  -webkit-box-shadow:0px 10px 20px #808080; /* Safari 3 & Chrome */  -moz-box-shadow:0px 10px 20px #808080;    /* Forefox 3.5 */  -khtml-box-shadow:0px 10px 20px #808080;  /* Konqueror */}
+.CtxtMenu_MenuItem {  padding: 1px 2em;  background:transparent;}
+.CtxtMenu_MenuArrow {  position:absolute; right:.5em; padding-top:.25em; color:#666666;  font-family: null; font-size: .75em}
+.CtxtMenu_MenuActive .CtxtMenu_MenuArrow {color:white}
+.CtxtMenu_MenuArrow.CtxtMenu_RTL {left:.5em; right:auto}
+.CtxtMenu_MenuCheck {  position:absolute; left:.7em;  font-family: null}
+.CtxtMenu_MenuCheck.CtxtMenu_RTL { right:.7em; left:auto }
+.CtxtMenu_MenuRadioCheck {  position:absolute; left: .7em;}
+.CtxtMenu_MenuRadioCheck.CtxtMenu_RTL {  right: .7em; left:auto}
+.CtxtMenu_MenuInputBox {  padding-left: 1em; right:.5em; color:#666666;  font-family: null;}
+.CtxtMenu_MenuInputBox.CtxtMenu_RTL {  left: .1em;}
+.CtxtMenu_MenuComboBox {  left:.1em; padding-bottom:.5em;}
+.CtxtMenu_MenuSlider {  left: .1em;}
+.CtxtMenu_SliderValue {  position:absolute; right:.1em; padding-top:.25em; color:#333333;  font-size: .75em}
+.CtxtMenu_SliderBar {  outline: none; background: #d3d3d3}
+.CtxtMenu_MenuLabel {  padding: 1px 2em 3px 1.33em;  font-style:italic}
+.CtxtMenu_MenuRule {  border-top: 1px solid #DDDDDD;  margin: 4px 3px;}
+.CtxtMenu_MenuDisabled {  color:GrayText}
+.CtxtMenu_MenuActive {  background-color: #606872;  color: white;}
+.CtxtMenu_MenuDisabled:focus {  background-color: #E8E8E8}
+.CtxtMenu_MenuLabel:focus {  background-color: #E8E8E8}
+.CtxtMenu_ContextMenu:focus {  outline:none}
+.CtxtMenu_ContextMenu .CtxtMenu_MenuItem:focus {  outline:none}
+.CtxtMenu_SelectionMenu {  position:relative; float:left;  border-bottom: none; -webkit-box-shadow:none; -webkit-border-radius:0px; }
+.CtxtMenu_SelectionItem {  padding-right: 1em;}
+.CtxtMenu_Selection {  right: 40%; width:50%; }
+.CtxtMenu_SelectionBox {  padding: 0em; max-height:20em; max-width: none;  background-color:#FFFFFF;}
+.CtxtMenu_SelectionDivider {  clear: both; border-top: 2px solid #000000;}
+.CtxtMenu_Menu .CtxtMenu_MenuClose {  top:-10px; left:-10px}
+</style><style id="MJX-SVG-styles">
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+</style></head>
+            <body>
+                
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алгоритм Краскала (МСД)</title>
+    <!-- Поддержка формул -->
+    <script>
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+    </script>
+<script>
+function typesetMath(target) {
+  if (!window.MathJax || typeof MathJax.typesetPromise !== "function") return;
+  MathJax.typesetPromise(target ? [target] : undefined).catch(function () {});
+}
+</script>
+<script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <style>
+        body { background-color: #1a1a1b; color: #e8eaed; font-family: -apple-system, sans-serif; padding: 15px; margin: 0; }
+        h2 { color: #8ab4f8; font-size: 1.2em; }
+        textarea { 
+            width: 100%; height: 120px; font-size: 16px; font-family: monospace; 
+            background: #202124; color: #fff; border: 1px solid #3c4043; border-radius: 8px; 
+            padding: 10px; box-sizing: border-box; white-space: pre; overflow: auto;
+        }
+        button { 
+            width: 100%; padding: 15px; background: #8ab4f8; color: #202124; border: none; 
+            border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 10px; cursor: pointer;
+        }
+        #output { margin-top: 20px; line-height: 1.6; font-size: 14px; }
+        table { border-collapse: collapse; margin: 15px 0; background: #202124; width: 100%; max-width: 500px; }
+        td { border: 1px solid #3c4043; padding: 5px; text-align: center; font-size: 12px; }
+        .grid-line { stroke: #3c4043; stroke-width: 1; }
+        .edge-line { stroke: #f28b82; stroke-width: 2; }
+        .cycle-line { stroke: #5f6368; stroke-dasharray: 4; }
+        svg { display: block; margin: 10px 0; background: #000; border-radius: 5px; }
+    </style>
+
+
+
+    <h2>Алгоритм Краскала</h2>
+    <textarea id="in" spellcheck="false">  1 4
+9 5 2
+78 6
+  3</textarea>
+    <button id="runBtn">ПОСТРОИТЬ МСД</button>
+
+    <div id="output" aria-live="polite">Нажмите кнопку, чтобы построить решение.</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const runBtn = document.getElementById('runBtn');
+    
+    runBtn.addEventListener('click', function() {
+        const inputStr = document.getElementById('in').value;
+        const outDiv = document.getElementById('output');
+        outDiv.innerHTML = "";
+
+        let poss = [];
+        // Парсинг сетки как в оригинале
+        inputStr.split('\n').forEach((line, y) => {
+            line.split('').forEach((char, x) => {
+                if (/[1-9a-fA-F]/.test(char)) {
+                    poss.push([x, y, parseInt(char, 16)]);
+                }
+            });
+        });
+
+        if (poss.length === 0) {
+            outDiv.innerHTML = '<b style="color:#f28b82">Ошибка ввода: точки не найдены</b>';
+            return;
+        }
+
+        // 1. Отрисовка исходной сетки
+        let max = [
+            Math.max(...poss.map(p => p[0])),
+            Math.max(...poss.map(p => p[1]))
+        ];
+
+        const drawGrid = (activeEdges = []) => {
+            let svgW = max[0] * 20 + 30;
+            let svgH = max[1] * 20 + 40;
+            let s = `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}">`;
+            // Сетка
+            for (let i = 0; i <= max[0]; i++) s += `<line x1="${i*20+15}" y1="0" x2="${i*20+15}" y2="${svgH}" class="grid-line" />`;
+            for (let j = 0; j <= max[1]; j++) s += `<line x1="0" y1="${j*20+20}" x2="${svgW}" y2="${j*20+20}" class="grid-line" />`;
+            
+            // Ребра
+            activeEdges.forEach(e => {
+                let p1 = poss.find(p => p[2] == e[0]);
+                let p2 = poss.find(p => p[2] == e[1]);
+                let isCycle = e[3] === 'cycle';
+                s += `<line x1="${p1[0]*20+15}" y1="${p1[1]*20+20}" x2="${p2[0]*20+15}" y2="${p2[1]*20+20}" class="${isCycle?'cycle-line':'edge-line'}" />`;
+            });
+
+            // Точки
+            poss.forEach(p => {
+                s += `<circle cx="${p[0]*20+15}" cy="${p[1]*20+20}" r="4" fill="#8ab4f8"/>`;
+                s += `<text x="${p[0]*20+10}" y="${p[1]*20+15}" fill="#fff" font-size="10px" font-weight="bold">${p[2].toString(16).toUpperCase()}</text>`;
+            });
+            s += `</svg>`;
+            return s;
+        };
+
+        let resultHTML = "";
+        if (Math.random() > 0.5) resultHTML += 'Построим МСД для графа<br>';
+        resultHTML += drawGrid();
+
+        // Проверка уникальности имен точек
+        let names = poss.map(x => x[2]);
+        if (names.length !== new Set(names).size) {
+            outDiv.innerHTML = '<b style="color:#f28b82">Ошибка: имена точек (1-F) должны быть уникальными!</b>';
+            return;
+        }
+
+        let all_e = Array.from(new Set(names)).sort((x, y) => x - y);
+        if (Math.random() > 0.5) resultHTML += '$$d_{ij} = |x_i-x_j|+|y_i-y_j|$$<br>';
+
+        // Таблица расстояний (Манхэттенское расстояние)
+        let eg = [];
+        let tableHTML = '<table><tr><td></td>' + all_e.map(x => `<td>$e_{${x.toString(16).toUpperCase()}}$</td>`).join('') + '</tr>';
+        
+        let rnd2 = [Math.random() > 0.5, Math.random() > 0.5];
+        all_e.forEach(y => {
+            tableHTML += `<tr><td>$e_{${y.toString(16).toUpperCase()}}$</td>`;
+            all_e.forEach(x => {
+                let d = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
+                let p1 = poss.find(i => i[2] == x);
+                let p2 = poss.find(i => i[2] == y);
+                let dist = d(p1, p2);
+
+                if (x < y && rnd2[0]) {
+                    tableHTML += '<td></td>';
+                } else {
+                    tableHTML += `<td>${dist}</td>`;
+                }
+                if (x < y) eg.push([dist, x, y]);
+            });
+            tableHTML += '</tr>';
+        });
+        tableHTML += '</table>';
+        resultHTML += tableHTML;
+
+        // Сортировка ребер
+        eg.sort((x, y) => (x[0] - y[0]) || (x[1] - y[1]) || (x[2] - y[2]));
+        resultHTML += 'Упорядочим ребра: <br>' + eg.map(x => `$(e_{${x[1].toString(16).toUpperCase()}}, e_{${x[2].toString(16).toUpperCase()}})$`).join('; ') + '<br><br>';
+
+        // Алгоритм Краскала
+        let cost = 0;
+        let tree = {}; 
+        all_e.forEach(v => tree[v] = v); // Изначально каждая точка в своем множестве
+        
+        let mkpair = [];
+        let rndText = [Math.random() > 0.5, Math.random() > 0.5];
+
+        eg.forEach(edge => {
+            let [d, a, b] = edge;
+            let n = `$(e_{${a.toString(16).toUpperCase()}}, e_{${b.toString(16).toUpperCase()}})$`;
+            
+            if (tree[a] === tree[b]) {
+                // Цикл
+                resultHTML += rndText[0] ? `${n}: цикл - не добавляем<br>` : `${n} образует цикл<br>`;
+                resultHTML += drawGrid([...mkpair, [a, b, d, 'cycle']]);
+            } else {
+                // Добавляем
+                cost += d;
+                mkpair.push([a, b, d, 'ok']);
+                let old_id = tree[b];
+                let new_id = tree[a];
+                all_e.forEach(v => { if (tree[v] === old_id) tree[v] = new_id; });
+
+                resultHTML += rndText[1] ? `${n}: Добавляем<br>` : `Включаем в дерево ребро ${n}<br>`;
+                resultHTML += drawGrid(mkpair);
+            }
+        });
+
+        let totalText = Math.random() > 0.5 ? 'Суммарный вес ребер равен ' : 'Суммарный вес ребер МСД равен ';
+        resultHTML += `<br><b>${totalText} ${cost}</b>`;
+
+        outDiv.innerHTML = resultHTML;
+        
+        // Рендерим формулы
+        typesetMath(outDiv);
+    });
+});
+</script>
+
+
+                <script>// Write JavaScript here</script>
+            
+        
+    </body>
